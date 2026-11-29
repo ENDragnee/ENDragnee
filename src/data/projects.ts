@@ -10,9 +10,16 @@ export interface Project {
 export const projectsData: Project[] = [
   // --- FEATURED: real, current, or most substantial work ---
   {
+    title: "Adika Candle",
+    description: "A candle factory and inventory management system for Adika Candle",
+    tech: ["Next.js", "Prisma", "BetterAuth", "GraphQL"],
+    link: "https://adika-candle.vercel.app",
+    github: "https://github.com/ENDragnee/adika-candle",
+    featured: true,
+  },
+  {
     title: "Yenesew",
-    description:
-      "A platform to match missing people, using a vector database and semantic search.",
+    description: "A platform to match missing people, using a vector database and semantic search.",
     tech: ["Next.js", "PostgreSQL (pgvector)", "Cohere", "Prisma"],
     link: "https://yenesew.vercel.app",
     github: "https://github.com/ENDragnee/yenesew",
@@ -29,8 +36,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Bini Romi Productions",
-    description:
-      "A portfolio website with a custom CMS, built for Bini Romi Productions.",
+    description: "A portfolio website with a custom CMS, built for Bini Romi Productions.",
     tech: ["Astro", "PostgreSQL", "Prisma", "Better Auth"],
     link: "https://biniromi.com",
     github: "https://github.com/ENDragnee/romi-caset",
@@ -41,7 +47,7 @@ export const projectsData: Project[] = [
     description: "A crowd-powered delivery system. Working on the frontend.",
     tech: ["Next.js", "TypeScript", "REST"],
     link: "https://github.com/MellaSoftwareSolutions/Egre-Menged",
-    featured: true,
+    featured: false,
   },
   {
     title: "Addis Information Highway",
@@ -70,8 +76,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "AASTU Dormitory and Slip Management",
-    description:
-      "Exit-pass generation and dormitory, gateway, and onboarding management.",
+    description: "Exit-pass generation and dormitory, gateway, and onboarding management.",
     tech: ["Next.js", "PostgreSQL"],
     link: "https://aastu-slip.vercel.app/",
   },
@@ -90,8 +95,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Dracula Animes",
-    description:
-      "Anime streaming and discovery platform on a microservice architecture.",
+    description: "Anime streaming and discovery platform on a microservice architecture.",
     tech: ["Next.js", "Django", "Kubernetes"],
     link: "https://github.com/ENDragnee/movie_website_distributed",
   },
