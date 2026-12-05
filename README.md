@@ -2,7 +2,9 @@
 
 I like backend, Linux, and C. Frontend is a necessary evil.
 
-Currently CTO at Yenesew, co-founder of ASCII Technologies, and occasionally a cloud engineer when the servers ask nicely.
+Currently Fullstack developer at ETM Software PLC.
+I work as CTO at Yenesew, frontend at mella Software and freelancer.
+Co-founder of ASCII Technologies, and occasionally a cloud engineer when the servers ask nicely.
 
 ## What I'm about
 
