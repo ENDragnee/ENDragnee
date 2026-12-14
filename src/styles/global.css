@@ -4,45 +4,43 @@
 
 @theme {
   /* --- Fonts --- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   /* --- Color System: warm, mostly monochrome --- */
   --color-bg: #faf9f7;
+  --color-surface: #f1efeb;
   --color-ink: #1c1b1a;
-  --color-muted: #6b6560;
+  /* body copy: 7:1 on bg */
+  --color-muted: #55504b;
+  /* metadata (dates, indexes, stacks): 4.5:1+ on bg */
+  --color-faint: #6b6560;
   --color-hairline: #e8e4df;
   --color-accent: #a6453d;
+  --color-accent-ink: #ffffff;
 }
 
 .dark {
   --color-bg: #15151a;
+  --color-surface: #1c1c22;
   --color-ink: #ededea;
-  --color-muted: #8b8880;
+  --color-muted: #a8a49c;
+  --color-faint: #8b8880;
   --color-hairline: #2a2a30;
   --color-accent: #d98b82;
+  --color-accent-ink: #15151a;
 }
 
 @layer utilities {
-  /* Animation for elements scrolling into view */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 0.6s ease-out,
-      transform 0.6s ease-out;
-  }
-  .fade-in.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   /* Sidebar nav: expanding line on hover/active, mirrors sarahdayan.dev's old nav */
   .nav-line {
     display: inline-block;
     height: 1px;
     width: 1.5rem;
-    background-color: var(--color-muted);
-    transition: all 200ms ease;
+    background-color: var(--color-faint);
+    transition:
+      width 200ms ease,
+      background-color 200ms ease;
   }
   a:hover .nav-line,
   a:focus-visible .nav-line,
@@ -60,5 +58,82 @@
   }
   nav.md\:hidden .js-navlink[aria-current="true"] {
     box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  /* Text link whose underline draws in from the left on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms ease;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible,
+  a:hover > .link-draw,
+  a:focus-visible > .link-draw {
+    background-size: 100% 1px;
+  }
+
+  /* Buttons step up on hover and press on click. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-solid {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+  .btn-solid:hover {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* Linked project card: lifts 2px, its screenshot zooms inside the frame. */
+  .card-lift {
+    transition: transform 200ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+  .card-lift .shot {
+    transition: transform 400ms ease;
+  }
+  .card-lift:hover .shot {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
   }
 }

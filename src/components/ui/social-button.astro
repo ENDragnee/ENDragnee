@@ -17,15 +17,17 @@ const IconMap = {
 };
 
 const IconComponent = IconMap[icon];
+// mailto: opens the mail client; target="_blank" would also leave an empty tab.
+const isExternal = !href.startsWith("mailto:");
 ---
 
 <a
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
   aria-label={label}
-  class="group flex items-center gap-2.5 py-3 min-h-11 text-muted hover:text-accent active:text-accent transition-colors"
+  class="group flex items-center gap-2.5 py-3 min-h-11 text-faint hover:text-ink active:text-ink transition-colors"
 >
   <IconComponent size={16} />
-  <span class="text-sm">{label}</span>
+  <span class="link-draw text-sm">{label}</span>
 </a>

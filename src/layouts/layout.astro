@@ -1,8 +1,10 @@
 ---
-import "@fontsource/inter";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "../styles/global.css";
 import Sidebar from "../components/sections/sidebar.astro";
 import Seo from "../components/seo.astro";
+import { config } from "../data/config";
 
 interface Props {
   title: string;
@@ -13,14 +15,10 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Software Engineer and Founder Portfolio"
-    />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} />
 
     <!-- BLOCKING THEME SCRIPT: Prevents Flash of White -->
@@ -47,43 +45,25 @@ const { title, description } = Astro.props;
       window.localStorage.setItem("theme", getTheme());
     </script>
 
-    <!-- Safety net: if JS never runs, fade-in content must not stay invisible forever. -->
-    <noscript>
-      <style>
-        .fade-in {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      </style>
-    </noscript>
   </head>
   <body class="bg-bg text-ink antialiased transition-colors duration-300">
-    <div class="relative flex flex-col w-full max-w-[1440px] mx-auto md:flex-row">
+    <div class="relative flex flex-col w-full max-w-6xl mx-auto md:flex-row">
       <Sidebar />
       <main
-        class="w-full px-6 sm:px-10 md:px-16 lg:px-20 py-10 md:py-24 max-w-3xl"
+        class="w-full min-w-0 px-6 sm:px-10 lg:px-20 max-w-3xl"
       >
         <slot />
+        <p class="pb-12 md:pb-16 text-xs text-faint">
+          Product names and logos are trademarks of their owners.
+        </p>
       </main>
+      {/* Mobile-only footer: on desktop the copyright lives in the sidebar. */}
+      <footer
+        class="md:hidden px-6 sm:px-10 py-8 border-t border-hairline text-xs text-faint"
+      >
+        &copy; {new Date().getFullYear()} {config.identity.name}
+      </footer>
     </div>
-
-    <script>
-      // --- Script for Fade-in Animations ---
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-            }
-          });
-        },
-        {
-          threshold: 0.1,
-        },
-      );
-      const elementsToAnimate = document.querySelectorAll(".fade-in");
-      elementsToAnimate.forEach((el) => observer.observe(el));
-    </script>
 
     <script>
       // --- Scrollspy: highlight the current section in both nav lists ---
@@ -101,13 +81,15 @@ const { title, description } = Astro.props;
       let ticking = false;
 
       const updateActiveSection = () => {
-        let current = sections[0];
+        // Nothing is active until a section reaches the line, so the mobile
+        // nav doesn't highlight "Experience" while the intro is on screen.
+        let current: Element | undefined;
         for (const section of sections) {
           if (section.getBoundingClientRect().top <= ACTIVATION_LINE) {
             current = section;
           }
         }
-        if (current) setActive(`#${current.id}`);
+        setActive(current ? `#${current.id}` : "");
         ticking = false;
       };
 

@@ -5,6 +5,8 @@ export interface Project {
   link: string;
   github?: string;
   featured?: boolean;
+  /** Screenshot of the live site in public/projects (1440x900 crop, 960x600 WebP). */
+  image?: string;
 }
 
 export const projectsData: Project[] = [
@@ -15,7 +17,7 @@ export const projectsData: Project[] = [
     tech: ["Next.js", "Prisma", "BetterAuth", "GraphQL"],
     link: "https://adika-candle.vercel.app",
     github: "https://github.com/ENDragnee/adika-candle",
-    featured: true,
+    // Live site shows only a sign-in screen; featured again once a dashboard screenshot exists.
   },
   {
     title: "Yenesew",
@@ -24,6 +26,7 @@ export const projectsData: Project[] = [
     link: "https://yenesew.vercel.app",
     github: "https://github.com/ENDragnee/yenesew",
     featured: true,
+    image: "/projects/yenesew.webp",
   },
   {
     title: "Rastech Stock Management",
@@ -33,6 +36,7 @@ export const projectsData: Project[] = [
     link: "https://rastech-rouge.vercel.app",
     github: "https://github.com/ENDragnee/rastech",
     featured: true,
+    image: "/projects/rastech.webp",
   },
   {
     title: "Bini Romi Productions",
@@ -41,6 +45,7 @@ export const projectsData: Project[] = [
     link: "https://biniromi.com",
     github: "https://github.com/ENDragnee/romi-caset",
     featured: true,
+    image: "/projects/bini-romi.webp",
   },
   {
     title: "Egre Menged",
@@ -54,9 +59,9 @@ export const projectsData: Project[] = [
     description:
       "A centralized trust broker system enabling secure data sharing between institutions. Includes a mobile app and web platform.",
     tech: ["Next.js", "TypeScript", "Flutter", "REST"],
-    link: "https://addis-inforamtion-highway.vercel.app/",
+    // Live demo (addis-inforamtion-highway.vercel.app) returned a Vercel 404 on 2026-12-14.
+    link: "https://github.com/ENDragnee/addis_information_highway_mobile",
     github: "https://github.com/ENDragnee/addis_information_highway_mobile",
-    featured: true,
   },
   {
     title: "Laundry Manager",
@@ -64,7 +69,6 @@ export const projectsData: Project[] = [
       "An offline-first SaaS for laundry businesses, with real-time cloud sync and a resilient architecture that works 100% offline.",
     tech: ["Flutter", "Supabase", "PowerSync", "SQLite"],
     link: "https://github.com/ENDragnee/laundary_management",
-    featured: true,
   },
 
   // --- MORE: smaller builds, client work, and university systems ---
@@ -73,6 +77,8 @@ export const projectsData: Project[] = [
     description: "A portfolio site for graphic designer Kaleab Tamiru.",
     tech: ["Astro", "React"],
     link: "https://kaleab-tamiru-astro.vercel.app",
+    featured: true,
+    image: "/projects/kaleab-tamiru.webp",
   },
   {
     title: "AASTU Dormitory and Slip Management",

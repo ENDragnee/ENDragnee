@@ -7,35 +7,17 @@ export interface TimelineItem {
   link?: string;
 }
 
-// Current full-time role and education.
+// Every role, newest first. The primary full-time job leads.
 export const experienceData: TimelineItem[] = [
   {
-    date: "2026 - Present",
+    date: "2026 – now",
     title: "Fullstack Web Developer",
     company: "ETM Software PLC",
     description:
       "Building and maintaining full-stack web products with Next.js, NestJS, and TypeScript.",
   },
   {
-    date: "Education",
-    title: "Software Engineering",
-    company: "Addis Ababa Science & Technology University",
-    description:
-      "Built several production-style systems as coursework projects. Winner, 2025 Ice Addis Hackathon; national finalist, Hult Prize 2025 and 2026.",
-  },
-];
-
-// Other roles and companies, past and ongoing, outside the primary full-time job.
-export const otherWorkData: TimelineItem[] = [
-  {
-    date: "2026 - Present",
-    title: "Fullstack Web Developer",
-    company: "ETM Software PLC",
-    description:
-      "Building and maintaining full-stack web products with Next.js, NestJS, and TypeScript.",
-  },
-  {
-    date: "2026 - Present",
+    date: "2026 – now",
     title: "Chief Technical Officer",
     company: "Yenesew/Afalagi",
     description:
@@ -43,7 +25,7 @@ export const otherWorkData: TimelineItem[] = [
     link: "https://idyllic-cassata-dde001.netlify.app",
   },
   {
-    date: "2026 - Present",
+    date: "2026 – now",
     title: "Frontend Engineer",
     company: "Mela Software Solutions",
     description:
@@ -57,7 +39,7 @@ export const otherWorkData: TimelineItem[] = [
       "Built a private cloud for the company in about a month — Proxmox for virtualization, Coolify for deployments, and a Grafana stack for monitoring.",
   },
   {
-    date: "2023 - 2026",
+    date: "2023 – 2026",
     title: "Co-Founder & CTO",
     company: "ASCII Technologies PLC",
     description:
@@ -65,10 +47,18 @@ export const otherWorkData: TimelineItem[] = [
     link: "https://asciihub.com",
   },
   {
-    date: "2019 - 2021",
+    date: "2019 – 2021",
     title: "Junior Developer",
     company: "Dallol Tech PLC",
     description:
       "Localized a driving-simulator training system for Ethiopian hardware, Amharic, and Afan Oromo, and built an e-commerce site with Laravel, Next.js, and PostgreSQL.",
   },
 ];
+
+export const educationData: TimelineItem = {
+  date: "Education",
+  title: "Software Engineering",
+  company: "Addis Ababa Science & Technology University",
+  description:
+    "Built several production-style systems as coursework projects. Winner, 2025 Ice Addis Hackathon; national finalist, Hult Prize 2025 and 2026.",
+};

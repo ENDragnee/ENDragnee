@@ -1,0 +1,65 @@
+---
+import { Pause, Play } from "lucide-react";
+// The page's one effect: a slow ASCII sphere (design kit: assets/effects/ascii-shade,
+// copied to public/fx). It draws in the theme's colours, stops off-screen, and shows a
+// still frame under prefers-reduced-motion. The chip sits in the effect's calm corner.
+---
+
+<div
+  id="ascii-panel"
+  class="relative isolate overflow-hidden rounded-xl border border-hairline bg-surface aspect-[16/10] sm:aspect-[2/1]"
+  style="--fx-bg: var(--color-surface); --fx-surface: var(--color-surface); --fx-ink: var(--color-ink); --fx-muted: var(--color-faint); --fx-accent: var(--color-accent);"
+  data-fx="ascii-shade"
+  data-fx-seed="2026"
+  data-fx-params='{"source":1,"ramp":0,"cell":12,"speed":0.06,"scale":0.85,"fill":0.6,"accent":0.08,"calm":0.45,"calmX":0.18,"calmY":0.86}'
+>
+  <p
+    class="absolute left-4 bottom-4 z-10 inline-flex items-center gap-2 rounded-md bg-bg/90 px-3 py-1.5 font-mono text-xs text-ink"
+  >
+    <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+    Available for freelance work
+  </p>
+
+  {/* Anything that keeps moving gets a pause control (WCAG 2.2.2). Under
+      reduced motion the effect is a still frame, so the control is hidden. */}
+  <button
+    id="ascii-pause"
+    type="button"
+    aria-pressed="false"
+    aria-label="Pause animation"
+    class="absolute right-1.5 top-1.5 z-10 inline-flex h-11 w-11 items-center justify-center text-faint transition-colors hover:text-ink motion-reduce:hidden"
+  >
+    <span class="js-pause-icon"><Pause size={14} /></span>
+    <span class="js-play-icon hidden"><Play size={14} /></span>
+  </button>
+</div>
+
+<script>
+  const el = document.getElementById("ascii-panel");
+  if (el) {
+    // public/fx is served as-is; the path is built at runtime so Vite leaves it alone.
+    const fxUrl = new URL("/fx/fx.js", location.origin).href;
+    import(/* @vite-ignore */ fxUrl)
+      .then(async ({ default: fx }) => {
+        const [ctl] = await fx.mountAll(el);
+        const btn = document.getElementById("ascii-pause");
+        btn?.addEventListener("click", () => {
+          const paused = btn.getAttribute("aria-pressed") !== "true";
+          if (paused) ctl?.pause();
+          else ctl?.resume();
+          btn.setAttribute("aria-pressed", String(paused));
+          btn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+          btn.querySelector(".js-pause-icon")?.classList.toggle("hidden", paused);
+          btn.querySelector(".js-play-icon")?.classList.toggle("hidden", !paused);
+        });
+        // Re-read the colours when the theme toggle flips light/dark.
+        new MutationObserver(() => ctl?.setPalette(fx.readPalette(el))).observe(
+          document.documentElement,
+          { attributes: true, attributeFilter: ["class"] },
+        );
+      })
+      .catch(() => {
+        /* the panel keeps its flat surface colour */
+      });
+  }
+</script>

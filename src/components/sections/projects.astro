@@ -1,54 +1,54 @@
 ---
 import { projectsData } from "../../data/projects";
 import ProjectCard from "../ui/project-card.astro";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import SectionHeading from "../ui/section-heading.astro";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
 
-const featured = projectsData.filter((p) => p.featured);
-const more = projectsData.filter((p) => !p.featured);
+const featured = projectsData.filter((p) => p.featured && p.image);
+const more = projectsData.filter((p) => !(p.featured && p.image));
 ---
 
-<section id="projects" class="py-10 md:py-16 border-t border-hairline scroll-mt-20 md:scroll-mt-0">
-  <h2 class="text-xs font-medium uppercase tracking-widest text-ink mb-6 md:mb-10">Projects</h2>
+<section id="projects" class="py-12 md:py-16 scroll-mt-12 md:scroll-mt-0">
+  <SectionHeading index="01" title="Selected projects" />
 
-  <div class="flex flex-col">
-    {featured.map((project, i) => <ProjectCard project={project} isFirst={i === 0} />)}
+  <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+    {featured.map((project) => <ProjectCard project={project} />)}
   </div>
 
-  <details class="group mt-2 pt-2 border-t border-hairline">
+  <details class="group mt-12 border-t border-hairline">
     <summary
-      class="flex items-center gap-2 py-4 min-h-11 text-sm text-muted hover:text-ink active:text-ink transition-colors cursor-pointer select-none [&::-webkit-details-marker]:hidden list-none"
+      class="flex items-center gap-2 py-4 min-h-11 text-sm text-muted hover:text-ink transition-colors cursor-pointer select-none [&::-webkit-details-marker]:hidden list-none"
     >
-      <ChevronDown
-        size={14}
-        className="transition-transform group-open:rotate-180"
-      />
+      <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
       <span>{more.length} more projects</span>
     </summary>
 
-    <div class="flex flex-col">
+    <ul class="flex flex-col">
       {
         more.map((project) => (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between gap-4 py-3 min-h-11 border-t border-hairline group/row hover:text-accent active:text-accent transition-colors"
-          >
-            <span class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 min-w-0">
-              <span class="font-medium text-ink group-hover/row:text-accent transition-colors truncate">
-                {project.title}
+          <li>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group/row flex items-center justify-between gap-4 py-3 min-h-11 border-t border-hairline"
+            >
+              <span class="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                <span class="text-ink transition-colors group-hover/row:text-accent">
+                  {project.title}
+                </span>
+                <span class="font-mono text-xs text-faint">
+                  {project.tech.join(" · ")}
+                </span>
               </span>
-              <span class="text-sm text-muted truncate">
-                {project.tech.join(" · ")}
-              </span>
-            </span>
-            <ExternalLink
-              size={14}
-              className="text-muted group-hover/row:text-accent transition-colors shrink-0"
-            />
-          </a>
+              <ArrowUpRight
+                size={14}
+                className="shrink-0 text-faint transition-transform group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-accent"
+              />
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </details>
 </section>

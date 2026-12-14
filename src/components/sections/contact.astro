@@ -1,0 +1,17 @@
+---
+import { config } from "../../data/config";
+import SectionHeading from "../ui/section-heading.astro";
+---
+
+<section id="contact" class="py-12 md:py-16 border-t border-hairline scroll-mt-12 md:scroll-mt-0">
+  <SectionHeading index="04" title="Open to freelance work" />
+  <p class="max-w-xl text-base leading-relaxed text-muted">
+    Web apps, internal tools and Linux servers, from the first schema to
+    production. Send a few lines about the project.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href={`mailto:${config.identity.email}`} class="btn btn-solid">
+      Email Mastwal
+    </a>
+  </div>
+</section>

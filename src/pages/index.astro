@@ -1,24 +1,19 @@
 ---
 import Layout from "../layouts/layout.astro";
-import Skills from "../components/sections/skills.astro";
+import AsciiPanel from "../components/sections/ascii-panel.astro";
 import Projects from "../components/sections/projects.astro";
 import Experience from "../components/sections/experience.astro";
-import Work from "../components/sections/work.astro";
+import Skills from "../components/sections/skills.astro";
+import Contact from "../components/sections/contact.astro";
 import { config } from "../data/config";
 ---
 
 <Layout title={`${config.identity.name} | ${config.identity.role}`}>
+  <div class="pt-6 md:pt-16">
+    <AsciiPanel />
+  </div>
+  <Projects />
   <Experience />
-
-  <div class="fade-in">
-    <Skills />
-  </div>
-
-  <div class="fade-in">
-    <Projects />
-  </div>
-
-  <div class="fade-in">
-    <Work />
-  </div>
+  <Skills />
+  <Contact />
 </Layout>
